@@ -136,15 +136,14 @@ alias baseenv='source ~/workspace/base/bin/activate'
 # ──────────────────────────────────────────────────────────────
 # Modern CLI tool aliases
 # ──────────────────────────────────────────────────────────────
-alias grep='rg'
+command -v rg &>/dev/null && alias grep='rg'
 # fd is 'fdfind' on Debian/Ubuntu apt installs
 command -v fdfind &>/dev/null && alias fd='fdfind'
 
 # ──────────────────────────────────────────────────────────────
-# dust (du replacement)
+# dust (use dust directly; 'du' stays GNU for scripts/agents)
 # ──────────────────────────────────────────────────────────────
 if command -v dust &>/dev/null; then
-    alias du='dust'
     alias dus='dust -s'       # summary only
     alias dud='dust -d 1'     # depth 1
 fi
@@ -152,7 +151,7 @@ fi
 # ──────────────────────────────────────────────────────────────
 # duf (df replacement)
 # ──────────────────────────────────────────────────────────────
-command -v duf &>/dev/null && alias df='duf'
+# (no df alias: duf rejects GNU flags like -h; call duf directly)
 
 # ──────────────────────────────────────────────────────────────
 # bottom (system monitor — does NOT shadow 'top')
@@ -247,7 +246,7 @@ aliases() {
   ls/ll/la/lt/lta  eza variants
   cat               bat (syntax highlight)
   du/dus/dud        dust (disk usage)
-  df                duf  (disk free)
+  duf               duf  (disk free; df left untouched)
 
   ── Search ───────────────────────────────────
   grep              ripgrep
