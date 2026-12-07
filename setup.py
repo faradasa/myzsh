@@ -484,6 +484,7 @@ def configure_git_delta():
         ("diff.colorMoved", "default"),
         ("delta.navigate", "true"),
         ("delta.line-numbers", "true"),
+        ("delta.minus-emph-style", 'syntax strike "#80002a"'),  # deleted words struck through
     ]
     try:
         for key, value in configs:

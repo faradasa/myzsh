@@ -236,6 +236,10 @@ alias gwip='git add -A && git commit -m "WIP"'
 alias gunwip='git log -1 --format="%s" | grep -qx "WIP" && git reset HEAD~1'
 # stash: use oh-my-zsh git plugin's gsta/gstp/gstl
 alias gcp='git cherry-pick'
+# word/char-level diff: deleted = red strikethrough, added = green
+alias gwd='git -c color.diff.old="red strike" diff --color-words'
+alias gwc='git -c color.diff.old="red strike" diff --color-words=.'   # char-level (Korean edits)
+wdf() { git -c color.diff.old="red strike" diff --no-index --color-words "$@"; }   # any two files
 
 # ──────────────────────────────────────────────────────────────
 # Alias cheatsheet
@@ -278,6 +282,8 @@ aliases() {
   gwip / gunwip     WIP commit / undo
   gst / gsp / gsl   stash / pop / list
   gcp               cherry-pick
+  gwd / gwc         word / char diff (strikethrough)
+  wdf a b           word diff two files
   fbr               fzf branch checkout
 
   ── General ──────────────────────────────────
