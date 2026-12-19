@@ -136,7 +136,6 @@ alias baseenv='source ~/workspace/base/bin/activate'
 # ──────────────────────────────────────────────────────────────
 # Modern CLI tool aliases
 # ──────────────────────────────────────────────────────────────
-command -v rg &>/dev/null && alias grep='rg'
 # fd is 'fdfind' on Debian/Ubuntu apt installs
 command -v fdfind &>/dev/null && alias fd='fdfind'
 
@@ -253,7 +252,7 @@ aliases() {
   duf               duf  (disk free; df left untouched)
 
   ── Search ───────────────────────────────────
-  grep              ripgrep
+  rg                ripgrep
   fd                fd-find
   fzp               fzf preview
   fv                fzf → nvim

@@ -67,7 +67,7 @@ EC2 여부를 자동 감지합니다.
 | `bat` | `cat` 대체 (문법 강조, man 페이지) |
 | `fzf` | 퍼지 파인더 |
 | `fd` | `find` 대체 |
-| `ripgrep` | `grep` 대체 |
+| `ripgrep` | `rg`로 파일 내용 검색 |
 | `zoxide` | `cd` 대체 (스마트 디렉토리 점프) |
 | `lazygit` | 터미널 git TUI |
 | `neovim` | 기본 에디터 |
@@ -123,7 +123,7 @@ baseenv      # ~/workspace/base 가상환경 활성화
 
 ```zsh
 cat          # bat (자동 감지)
-grep         # ripgrep
+rg           # ripgrep
 fd           # fdfind (Debian/Ubuntu 호환)
 c            # clear
 reload       # source ~/.zshrc
